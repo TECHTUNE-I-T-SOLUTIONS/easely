@@ -8,7 +8,7 @@ export function CTASection() {
   return (
     <section className="py-24">
       <div className="container mx-auto px-4">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#AF6401] to-[#EE8906] dark:bg-gradient-to-r dark:from-[#C47003] dark:to-[#8D550B] p-12 md:p-16">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#C96A00] to-[#F08A18] dark:bg-gradient-to-r dark:from-[#C47003] dark:to-[#8D550B] p-12 md:p-16">
           {/* Decorative elements */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl" />

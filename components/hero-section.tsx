@@ -17,7 +17,7 @@ export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
       {/* Background gradient (non-interactive) */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#FF9101]/10 via-transparent to-[#633903]/20 dark:from-[#493317]/30 dark:to-[#633A06]/50 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#C96A00]/10 via-transparent to-[#633903]/20 dark:from-[#493317]/30 dark:to-[#633A06]/50 pointer-events-none" />
 
       <div className="container mx-auto px-4 py-12 md:py-24 max-w-full pr-8 pl-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -66,7 +66,7 @@ export function HeroSection() {
             <div className="flex flex-wrap gap-4 mb-12">
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-[#FF9101] to-[#7A4704] dark:bg-gradient-to-r dark:from-[#F8AC49] dark:to-[#FCD19A] dark:text-black text-white hover:opacity-90 group animate-pulse-glow relative z-20 pointer-events-auto"
+                className="bg-gradient-to-r from-[#C96A00] to-[#7A4704] dark:bg-gradient-to-r dark:from-[#F8AC49] dark:to-[#FCD19A] dark:text-black text-white hover:opacity-90 group animate-pulse-glow relative z-20 pointer-events-auto"
                 onClick={() => router.push('/auth/register')}
               >
                 Start Riding
@@ -76,7 +76,7 @@ export function HeroSection() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 bg-transparent relative z-20 pointer-events-auto text-[#462700] hover:bg-[#FF9101]/80 dark:text-white group animate-pulse-glow"
+                className="border-2 bg-transparent relative z-20 pointer-events-auto text-[#462700] hover:bg-[#C96A00]/80 dark:text-white group animate-pulse-glow"
                 onClick={() => router.push('/auth/register?type=driver')}
               >
                 Become a Driver
@@ -171,7 +171,7 @@ export function HeroSection() {
                     {[1, 2, 3].map((i) => (
                       <div
                         key={i}
-                        className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF9101] to-[#834B03] border-2 border-card flex items-center justify-center text-white text-xs"
+                        className="w-8 h-8 rounded-full bg-gradient-to-br from-[#C96A00] to-[#834B03] border-2 border-card flex items-center justify-center text-white text-xs"
                       >
                         {i}
                       </div>

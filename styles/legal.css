@@ -1,0 +1,19 @@
+.legal-content { color: var(--muted-foreground); line-height: 1.8; }
+.legal-content h2,
+.legal-content h3,
+.legal-content h4,
+.legal-content h5 { color: var(--foreground); font-weight: 650; margin: 2rem 0 0.75rem; line-height: 1.3; }
+.legal-content h2 { font-size: 1.65rem; }
+.legal-content h3 { font-size: 1.3rem; }
+.legal-content h4 { font-size: 1.1rem; }
+.legal-content p { margin: 0 0 1rem; }
+.legal-content ul,
+.legal-content ol { margin: 0 0 1.25rem 1.25rem; }
+.legal-content ul { list-style: disc; }
+.legal-content ol { list-style: decimal; }
+.legal-content li { margin-bottom: 0.45rem; }
+.legal-content a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.legal-content blockquote { border-left: 3px solid var(--border); padding-left: 1rem; margin: 1.25rem 0; font-style: italic; }
+.legal-content hr { margin: 2rem 0; border-color: var(--border); }
+.legal-content code { background: var(--muted); border-radius: 0.35rem; padding: 0.1rem 0.35rem; }
+.legal-content img { max-width: 100%; border-radius: 0.75rem; margin: 1.5rem 0; }

@@ -38,7 +38,7 @@ export function PricingSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Simple,{" "}
-            <span className="bg-gradient-to-r from-[#6E3F01] to-[#E69935] bg-clip-text dark:bg-gradient-to-r dark:from-[#F0C081] dark:to-[#C7A273] text-transparent">
+            <span className="bg-gradient-to-r from-[#C96A00] to-[#F08A18] bg-clip-text dark:bg-gradient-to-r dark:from-[#FFB86B] dark:to-[#FFD9A8] text-transparent">
               Transparent
             </span>{" "}
             Pricing
@@ -59,13 +59,13 @@ export function PricingSection() {
               }`}
             >
               {option.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#6E3F01] to-[#E69935] text-white text-sm font-medium">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#C96A00] to-[#F08A18] text-white text-sm font-medium">
                   Most Popular
                 </div>
               )}
 
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#6E3F01] to-[#E69935] flex items-center justify-center text-white">
+                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#C96A00] to-[#F08A18] flex items-center justify-center text-white">
                   <option.icon className="h-7 w-7" />
                 </div>
                 <div>
@@ -93,7 +93,7 @@ export function PricingSection() {
               <Link href="/auth/register">
                 <Button
                   className={`w-full ${
-                    option.popular ? "bg-gradient-to-r from-[#6E3F01] to-[#E69935] dark:bg-gradient-to-r dark:from-[#F0C081] dark:to-[#C7A273] text-white dark:hover:text-white hover:opacity-90" : ""
+                    option.popular ? "bg-gradient-to-r from-[#C96A00] to-[#F08A18] dark:bg-gradient-to-r dark:from-[#FFB86B] dark:to-[#FFD9A8] text-white dark:hover:text-white hover:opacity-90" : ""
                   }`}
                   variant={option.popular ? "default" : "outline"}
                   size="lg"

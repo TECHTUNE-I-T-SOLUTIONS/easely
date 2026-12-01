@@ -46,10 +46,10 @@ export async function POST(request: NextRequest, { params }: Params) {
 
     const previousDriverId = ride.driver_id || ride.assigned_driver_id;
 
-    // Add 10% penalty to driver's next remittance
+    // Add 30% penalty to driver's next remittance/settlement
     if (previousDriverId) {
       try {
-        const penaltyAmount = ride.fare_amount * 0.10; // 10% of fare
+        const penaltyAmount = (ride.fare_amount || 0) * 0.30; // 30% of fare
 
         const { data: driverData } = await supabaseAdmin
           .from("drivers")
@@ -71,13 +71,13 @@ export async function POST(request: NextRequest, { params }: Params) {
         await supabaseAdmin.from("driver_penalties").insert({
           driver_id: previousDriverId,
           ride_id: rideId,
-          penalty_type: "lateness",
+          penalty_type: "no_show",
           penalty_amount: penaltyAmount,
-          penalty_percent: 0.10,
+          penalty_percent: 0.30,
           ride_fare_amount: ride.fare_amount,
           status: "pending",
           metadata: {
-            reason: "Driver failed to arrive within 15 minutes without communication",
+            reason: "Driver failed to arrive within 15-20 minutes without communication",
             reverted_reason: reason,
           },
         });
@@ -93,15 +93,15 @@ export async function POST(request: NextRequest, { params }: Params) {
           // Send penalty notification to driver
           await supabaseAdmin.from("notifications").insert({
             user_id: driver.user_id,
-            title: "Lateness Penalty Applied",
-            message: `A 10% penalty fee (₦${penaltyAmount.toLocaleString()}) has been added to your next remittance for failing to arrive within 15 minutes.`,
+            title: "Lateness / No-Show Penalty Applied",
+            message: `A 30% penalty fee (₦${penaltyAmount.toLocaleString()}) has been added to your next remittance for failing to arrive at pickup on time.`,
             type: "penalty",
             channel: "in_app",
             related_table: "rides",
             related_id: rideId,
             data: {
               penalty_amount: penaltyAmount,
-              penalty_percent: 10,
+              penalty_percent: 30,
               ride_id: rideId,
             },
             deep_link: "/driver/earnings",
@@ -109,8 +109,17 @@ export async function POST(request: NextRequest, { params }: Params) {
         }
 
         console.log(`[RIDE_REVERT] Added ${penaltyAmount} penalty to driver ${previousDriverId}`);
+
+        // Reset previous driver's availability_status back to 'online'
+        await supabaseAdmin
+          .from("drivers")
+          .update({
+            availability_status: "online",
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", previousDriverId);
       } catch (error) {
-        console.error("[RIDE_REVERT] Failed to add driver penalty:", error);
+        console.error("[RIDE_REVERT] Failed to add driver penalty or reset status:", error);
       }
     }
 

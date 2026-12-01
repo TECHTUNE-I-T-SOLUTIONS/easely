@@ -4,19 +4,20 @@ import Link from "next/link"
 import Image from "next/image"
 import { useState, useEffect } from "react"
 import { Menu, Moon, Sun } from "lucide-react"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/components/theme-provider"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { PUBLIC_LINKS } from "@/lib/public-links"
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/how-it-works", label: "Learn" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/about", label: "About" },
+  { href: PUBLIC_LINKS.home, label: "Home" },
+  { href: PUBLIC_LINKS.howItWorks, label: "Learn" },
+  { href: PUBLIC_LINKS.pricing, label: "Pricing" },
+  { href: PUBLIC_LINKS.about, label: "About" },
   { href: "/install", label: "App" },
-  { href: "/contact", label: "Contact" },
-  { href: "https://system.charterkeke.com", label: "Status" },
+  { href: PUBLIC_LINKS.contact, label: "Contact" },
+  { href: PUBLIC_LINKS.status, label: "Status" },
 ]
 
 export function Navbar() {
@@ -46,7 +47,7 @@ export function Navbar() {
           <motion.div whileHover={{ rotate: 10 }} transition={{ type: "spring", stiffness: 300 }}>
             <Image src="/charter keke.png" alt="Charter Keke" width={40} height={40} className="rounded-lg" />
           </motion.div>
-          <span className="text-xl font-bold bg-gradient-to-r from-[#AF6401] to-[#EE8906] dark:bg-gradient-to-r dark:from-[#FCE6C9] dark:to-[#F0D1A8] bg-clip-text text-transparent group-hover:opacity-80 transition-opacity">
+          <span className="text-xl font-bold bg-gradient-to-r from-[#C96A00] to-[#F08A18] dark:from-[#FFB86B] dark:to-[#FFD9A8] bg-clip-text text-transparent group-hover:opacity-80 transition-opacity">
             CHARTER KEKE
           </span>
         </Link>
@@ -62,7 +63,7 @@ export function Navbar() {
             >
               <Link
                 href={link.href}
-                className="text-[#FF9100] dark:text-[#C1E8FF] hover:text-foreground transition-colors duration-300 text-sm font-medium relative group"
+                className="text-[#C96A00] dark:text-[#FFB86B] hover:text-foreground transition-colors duration-300 text-sm font-medium relative group"
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary transition-all duration-300 group-hover:w-full" />
@@ -77,7 +78,7 @@ export function Navbar() {
               variant="ghost"
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="rounded-full text-[#FF9100] dark:text-[#C1E8FF] hover:text-foreground transition-colors duration-300"
+              className="rounded-full text-[#C96A00] dark:text-[#FFB86B] hover:text-foreground transition-colors duration-300"
             >
               <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
@@ -85,12 +86,12 @@ export function Navbar() {
             </Button>
           )}
           <Link href="/auth/login">
-            <Button variant="ghost" className="text-sm text-[#FF9100] dark:text-[#FFFFFF] hover:text-foreground transition-colors duration-300">
+            <Button variant="ghost" className="text-sm text-[#C96A00] dark:text-[#F8EEE2] hover:text-foreground transition-colors duration-300">
               Login
             </Button>
           </Link>
           <Link href="/auth/register">
-            <Button className="bg-gradient-to-r from-[#AF6401] to-[#EE8906] dark:bg-gradient-to-r dark:from-[#C07C24] dark:to-[#8A673A] text-white hover:opacity-90 transition-opacity">
+            <Button className="bg-gradient-to-r from-[#C96A00] to-[#F08A18] dark:bg-gradient-to-r dark:from-[#C96A00] dark:to-[#A85600] text-white hover:opacity-90 transition-opacity">
               Get Started
             </Button>
           </Link>
@@ -103,7 +104,7 @@ export function Navbar() {
               variant="ghost"
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="rounded-full text-[#FF9100] dark:text-[#FFFFFF] hover:text-foreground transition-colors duration-300"
+              className="rounded-full text-[#C96A00] dark:text-[#F8EEE2] hover:text-foreground transition-colors duration-300"
             >
               <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
@@ -112,7 +113,7 @@ export function Navbar() {
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-[#FF9100] dark:text-[#FFFFFF] hover:text-foreground transition-colors duration-300">
+              <Button variant="ghost" size="icon" className="text-[#C96A00] dark:text-[#F8EEE2] hover:text-foreground transition-colors duration-300">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open menu</span>
               </Button>
@@ -132,7 +133,7 @@ export function Navbar() {
                     <SheetClose asChild>
                       <Link
                         href={link.href}
-                        className="text-lg font-medium text-[#FF9100] dark:text-[#FFFFFF] hover:text-primary transition-colors flex items-center gap-2"
+                        className="text-lg font-medium text-[#C96A00] dark:text-[#F8EEE2] hover:text-primary transition-colors flex items-center gap-2"
                       >
                         {link.label}
                       </Link>
@@ -142,14 +143,14 @@ export function Navbar() {
                 <div className="flex flex-col gap-4 mt-4">
                   <SheetClose asChild>
                     <Link href="/auth/login">
-                      <Button variant="outline" className="w-full bg-[#FF9100] dark:bg-[#FF9100] text-black dark:text-white hover:opacity-90 transition-opacity">
+                      <Button variant="outline" className="w-full bg-[#C96A00] dark:bg-[#FFB86B] text-white dark:text-[#1A1208] hover:opacity-90 transition-opacity">
                         Login
                       </Button>
                     </Link>
                   </SheetClose>
                   <SheetClose asChild>
                     <Link href="/auth/register">
-                      <Button className="w-full bg-gradient-to-r from-[#AF6401] to-[#EE8906] dark:bg-gradient-to-r dark:from-[#C07C24] dark:to-[#8A673A] text-white hover:opacity-90 transition-opacity">
+                      <Button className="w-full bg-gradient-to-r from-[#C96A00] to-[#F08A18] dark:bg-gradient-to-r dark:from-[#C96A00] dark:to-[#A85600] text-white hover:opacity-90 transition-opacity">
                         Get Started
                       </Button>
                     </Link>

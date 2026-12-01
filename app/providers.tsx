@@ -12,7 +12,7 @@ import { NotificationPrompt } from "@/components/notification-prompt"
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
+      <ThemeProvider>
         <AuthProvider>
           {children}
           <LogoutDialog />

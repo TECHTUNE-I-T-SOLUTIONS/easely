@@ -1,5 +1,7 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
+import Script from "next/script"
+import { THEME_INIT_SCRIPT } from "@/lib/theme-script"
 import { Playfair_Display } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Providers } from "./providers"
@@ -29,8 +31,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#b8507b" },
-    { media: "(prefers-color-scheme: dark)", color: "#4353a4" },
+    { media: "(prefers-color-scheme: light)", color: "#fbf7f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#241a13" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -44,6 +46,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <Script id="theme-init" strategy="beforeInteractive">{THEME_INIT_SCRIPT}</Script>
+      </head>
       <body className={`${playfair.className} font-serif antialiased`} suppressHydrationWarning>
         <Providers>
           {children}
