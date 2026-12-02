@@ -405,9 +405,13 @@ export async function POST(request: NextRequest) {
       console.error("Admin signup notification failed:", notifyError);
     });
 
+    const token = Buffer.from(`${newUser.id}:${Date.now()}`).toString("base64");
+
     return NextResponse.json(
       {
         success: true,
+        token,
+        refreshToken: token,
         user: {
           id: newUser.id,
           email: newUser.email,
@@ -422,6 +426,7 @@ export async function POST(request: NextRequest) {
           role: newUser.role,
           referralCode: referralCode,
         },
+        message: "Signup successful",
       },
       { status: 201 }
     );
